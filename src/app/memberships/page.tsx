@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MEMBERSHIPS_URL } from "@/lib/contact";
 import {
   ArrowUpRight,
   Check,
@@ -179,7 +180,7 @@ export default function MembershipsPage() {
                 </ul>
 
                 <Link
-                  href="/contact"
+                  href={MEMBERSHIPS_URL}
                   className={`mt-10 ${
                     tier.featured ? "gold-btn" : "ghost-btn"
                   } w-full justify-center`}
@@ -277,7 +278,7 @@ export default function MembershipsPage() {
             your skin.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="gold-btn">
+            <Link href={MEMBERSHIPS_URL} className="gold-btn">
               <Crown className="h-3.5 w-3.5" strokeWidth={1.5} />
               Begin Membership
             </Link>

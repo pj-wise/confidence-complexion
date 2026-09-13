@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { Instagram, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import {
+  BOOKING_URL,
+  CONTACT_URL,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+} from "@/lib/contact";
 import Logo from "./logo";
 
 const FOOTER_LINKS = [
@@ -10,7 +16,7 @@ const FOOTER_LINKS = [
       { href: "/services", label: "Services" },
       { href: "/packages", label: "Signature Packages" },
       { href: "/memberships", label: "Memberships" },
-      { href: "/contact", label: "Contact" },
+      { href: CONTACT_URL, label: "Contact" },
     ],
   },
   {
@@ -32,14 +38,14 @@ export default function Footer() {
       <div className="container-luxe py-20 md:py-24">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
           <div className="md:col-span-4">
-            <Logo size="md" />
+            <Logo variant="lockup" size="md" />
             <p className="mt-8 font-display italic text-cream-muted leading-relaxed max-w-sm">
               Where Skin Glows &amp; Confidence Shows. A studio devoted to
               refined skincare, restorative ritual, and the quiet luxury of
               feeling at home in your own complexion.
             </p>
             <Link
-              href="/contact"
+              href={BOOKING_URL}
               className="gold-btn mt-8 !px-5 !py-2.5 !text-[10px]"
             >
               <Sparkles className="h-3 w-3" strokeWidth={1.5} />
@@ -80,7 +86,12 @@ export default function Footer() {
                   className="h-3.5 w-3.5 mt-1 text-gold flex-shrink-0"
                   strokeWidth={1.5}
                 />
-                <span>(555) 010-2024</span>
+                <a
+                  href={PHONE_HREF}
+                  className="hover:text-gold transition-colors"
+                >
+                  {PHONE_DISPLAY}
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PACKAGES_URL } from "@/lib/contact";
 import { ArrowUpRight, Sparkles, Gem, Crown } from "lucide-react";
 import PageHeader from "@/components/page-header";
 
@@ -173,12 +174,12 @@ export default function PackagesPage() {
                 </div>
 
                 <Link
-                  href="/contact"
+                  href={PACKAGES_URL}
                   className={`mt-10 ${
                     pkg.featured ? "gold-btn" : "ghost-btn"
                   } w-full justify-center`}
                 >
-                  Reserve Ritual
+                  Reserve
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                 </Link>
               </article>

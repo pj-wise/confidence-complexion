@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BOOKING_URL } from "@/lib/contact";
 import {
   ArrowUpRight,
   Sparkles,
@@ -83,7 +84,7 @@ export default function Home() {
               </p>
 
               <div className="mt-12 flex flex-wrap items-center gap-4">
-                <Link href="/contact" className="gold-btn">
+                <Link href={BOOKING_URL} className="gold-btn">
                   <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
                   Book Now
                 </Link>

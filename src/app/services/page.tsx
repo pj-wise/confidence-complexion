@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BOOKING_URL } from "@/lib/contact";
 import { ArrowUpRight, Flower2, Leaf, Sparkles } from "lucide-react";
 import PageHeader from "@/components/page-header";
 
@@ -239,7 +240,7 @@ export default function ServicesPage() {
             </div>
 
             <div className="mt-16 flex flex-wrap items-center gap-4">
-              <Link href="/contact" className="gold-btn">
+              <Link href={BOOKING_URL} className="gold-btn">
                 <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Book {cat.label.split(" ")[0]}
               </Link>

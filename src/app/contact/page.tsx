@@ -1,26 +1,37 @@
 import ContactForm from "@/components/contact-form";
 import PageHeader from "@/components/page-header";
 import { Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact";
 
-const INFO = [
+type InfoLine = { text: string; href?: string };
+
+const INFO: { label: string; icon: typeof Phone; lines: InfoLine[] }[] = [
   {
     label: "Location",
     icon: MapPin,
-    lines: ["The Studio", "Private appointments only", "Address provided upon booking"],
+    lines: [
+      { text: "The Studio" },
+      { text: "Private appointments only" },
+      { text: "Address provided upon booking" },
+    ],
   },
   {
     label: "Hours",
     icon: Clock,
     lines: [
-      "Tuesday – Friday — 10am to 7pm",
-      "Saturday — 9am to 5pm",
-      "Sunday & Monday — by request",
+      { text: "Tuesday – Friday — 10am to 7pm" },
+      { text: "Saturday — 9am to 5pm" },
+      { text: "Sunday & Monday — by request" },
     ],
   },
   {
     label: "Reach Us",
     icon: Phone,
-    lines: ["(555) 010-2024", "hello@confidencecomplexion.com", "@confidencecomplexion"],
+    lines: [
+      { text: PHONE_DISPLAY, href: PHONE_HREF },
+      { text: "hello@confidencecomplexion.com" },
+      { text: "@confidencecomplexion" },
+    ],
   },
 ];
 
@@ -67,10 +78,19 @@ export default function ContactPage() {
                 <ul className="space-y-3">
                   {block.lines.map((line) => (
                     <li
-                      key={line}
+                      key={line.text}
                       className="text-cream font-light leading-relaxed"
                     >
-                      {line}
+                      {line.href ? (
+                        <a
+                          href={line.href}
+                          className="hover:text-gold transition-colors"
+                        >
+                          {line.text}
+                        </a>
+                      ) : (
+                        line.text
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -96,7 +116,7 @@ export default function ContactPage() {
             </a>
             <span className="h-3 w-px bg-gold/30" />
             <a
-              href="tel:5550102024"
+              href={PHONE_HREF}
               className="inline-flex items-center gap-3 text-[11px] uppercase tracking-luxe hover:text-gold transition-colors"
             >
               <Phone className="h-3.5 w-3.5" strokeWidth={1.5} />

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, Phone, X, Sparkles } from "lucide-react";
 import Logo from "./logo";
+import { BOOKING_URL, CONTACT_URL, PHONE_HREF } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -12,21 +13,12 @@ const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/packages", label: "Packages" },
   { href: "/memberships", label: "Memberships" },
-  { href: "/contact", label: "Contact" },
+  { href: CONTACT_URL, label: "Contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -40,12 +32,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-500",
-        scrolled ? "glass-nav" : "bg-transparent"
-      )}
-    >
+    <header className="sticky top-0 z-50 w-full bg-ink border-b border-gold/15">
       <div className="container-luxe flex items-center justify-between py-4 md:py-5">
         <Logo size="sm" />
 
@@ -75,9 +62,13 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center gap-3">
+          <a href={PHONE_HREF} className="ghost-btn !px-5 !py-2.5 !text-[10px]">
+            <Phone className="h-3 w-3" strokeWidth={1.5} />
+            Call Us
+          </a>
           <Link
-            href="/contact"
+            href={BOOKING_URL}
             className="gold-btn !px-5 !py-2.5 !text-[10px]"
           >
             <Sparkles className="h-3 w-3" strokeWidth={1.5} />
@@ -85,13 +76,22 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center border border-gold/30 text-gold hover:bg-gold/10 transition"
-        >
-          <Menu className="h-4 w-4" strokeWidth={1.5} />
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <a
+            href={PHONE_HREF}
+            aria-label="Call us"
+            className="inline-flex h-10 w-10 items-center justify-center border border-gold/30 text-gold hover:bg-gold/10 transition"
+          >
+            <Phone className="h-4 w-4" strokeWidth={1.5} />
+          </a>
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className="inline-flex h-10 w-10 items-center justify-center border border-gold/30 text-gold hover:bg-gold/10 transition"
+          >
+            <Menu className="h-4 w-4" strokeWidth={1.5} />
+          </button>
+        </div>
       </div>
 
       <div className="hairline opacity-60" />
@@ -152,8 +152,12 @@ export default function Navbar() {
           </nav>
 
           <div className="mt-auto pt-10">
+            <a href={PHONE_HREF} className="ghost-btn w-full justify-center mb-3">
+              <Phone className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Call Us
+            </a>
             <Link
-              href="/contact"
+              href={BOOKING_URL}
               className="gold-btn w-full justify-center"
             >
               <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
